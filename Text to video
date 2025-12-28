@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Text to Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020617">
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <h1>AI Text to Video</h1>
+  <p>Premium • No Watermark • Free</p>
+
+  <textarea id="text" placeholder="Enter your story or prompt..."></textarea>
+  <button onclick="generate()">Generate Video</button>
+
+  <div id="output"></div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>body {
+  background: #020617;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.app {
+  margin-top: 60px;
+}
+
+textarea {
+  width: 85%;
+  height: 120px;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 18px;
+  background: linear-gradient(90deg,#22d3ee,#38bdf8);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+video {
+  width: 90%;
+  margin-top: 20px;
+}function generate() {
+  const text = document.getElementById("text").value;
+  const output = document.getElementById("output");
+
+  if (text === "") {
+    alert("Text likho pehle");
+    return;
+  }
+
+  output.innerHTML = "⏳ Video generating...";
+
+  // Demo video (AI backend baad me jodna)
+  setTimeout(() => {
+    output.innerHTML = `
+      <video controls>
+        <source src="sample.mp4" type="video/mp4">
+      </video>
+      <p>Video Ready (No Watermark)</p>
+    `;
+  }, 3000);
+}{
+  "name": "AI Text to Video",
+  "short_name": "Text2Video",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open("text-video-cache").then(cache => {
+      return cache.addAll([
+        "index.html",
+        "style.css",
+        "script.js"
+      ]);
+    })
+  );
+});
+
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      return response || fetch(event.request);
+    })
+  );
+});
